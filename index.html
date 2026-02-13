@@ -11,34 +11,20 @@
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+      font-family: 'Segoe UI', 'Poppins', sans-serif;
     }
 
     body {
       min-height: 100vh;
       background: linear-gradient(145deg, #ffd9e6 0%, #ffb6c1 50%, #ff8da1 100%);
-      background-attachment: fixed;
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
       overflow-x: hidden;
-      transition: background 1.2s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
-    body.romantic-bg {
-      background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 50%, #fad0c4 100%);
-      background-size: 400% 400%;
-      animation: romanticGradient 12s ease infinite;
-    }
-
-    @keyframes romanticGradient {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    /* floating hearts background */
+    /* Floating hearts background */
     #hearts-container {
       position: fixed;
       top: 0;
@@ -51,10 +37,9 @@
 
     .heart-float {
       position: absolute;
-      color: rgba(255, 120, 150, 0.35);
+      color: rgba(255, 120, 150, 0.4);
       font-size: 1.8rem;
       user-select: none;
-      filter: drop-shadow(0 0 6px rgba(255, 200, 220, 0.8));
       animation: floatHeart 20s linear infinite;
     }
 
@@ -63,42 +48,25 @@
       100% { transform: translateY(-15vh) rotate(360deg) scale(1.2); opacity: 0; }
     }
 
-    /* main glass card */
+    /* Glass card */
     .glass-card {
       position: relative;
       z-index: 20;
       width: 90%;
       max-width: 600px;
-      background: rgba(255, 255, 255, 0.35);
-      backdrop-filter: blur(14px) saturate(180%);
-      -webkit-backdrop-filter: blur(14px) saturate(180%);
-      border-radius: 42px;
+      background: rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(12px);
+      border-radius: 40px;
       border: 2px solid rgba(255, 255, 255, 0.6);
-      box-shadow: 0 30px 50px rgba(255, 80, 120, 0.25), 0 0 0 2px rgba(255, 255, 255, 0.5) inset;
+      box-shadow: 0 20px 40px rgba(255, 80, 120, 0.3);
       padding: 2.5rem 2rem;
       text-align: center;
-      transition: all 0.3s ease;
-    }
-
-    .content {
-      display: flex;
-      flex-direction: column;
-      gap: 1.8rem;
-      align-items: center;
-    }
-
-    /* animated text glowing */
-    .glow-text {
-      text-shadow: 0 0 10px #ffb6c1, 0 0 20px #ff4d6d, 0 0 30px #ffffff;
-      color: white;
-      font-weight: 700;
-      letter-spacing: 1px;
     }
 
     .greeting {
-      font-size: 2.4rem;
+      font-size: 2.5rem;
       color: #a0334b;
-      text-shadow: 0 2px 8px rgba(255, 255, 255, 0.8);
+      text-shadow: 0 2px 10px white;
       opacity: 0;
       transform: translateY(20px);
     }
@@ -108,25 +76,21 @@
       color: #d44e6c;
       opacity: 0;
       transform: translateY(20px);
-      font-weight: 500;
+      margin: 1rem 0;
     }
 
-    .big-question {
-      margin: 0.5rem 0;
+    .question-block {
+      margin: 1.5rem 0;
+      display: none;
     }
 
     .question-line {
       font-size: 2.8rem;
-      line-height: 1.4;
       color: #b23b5a;
       font-weight: 800;
-      text-shadow: 0 0 20px #fff3f5;
+      text-shadow: 0 0 15px white;
       opacity: 0;
       transform: scale(0.9);
-    }
-
-    .question-line span {
-      display: inline-block;
     }
 
     .button-group {
@@ -134,417 +98,223 @@
       justify-content: center;
       gap: 2rem;
       flex-wrap: wrap;
-      margin: 1.5rem 0 0.5rem;
-      position: relative;
+      margin: 1.5rem 0;
+      display: none;
     }
 
     .btn {
       border: none;
-      background: rgba(255, 245, 245, 0.8);
-      backdrop-filter: blur(5px);
+      background: rgba(255, 255, 255, 0.9);
       padding: 1rem 2.5rem;
       font-size: 1.8rem;
       font-weight: bold;
-      border-radius: 60px;
+      border-radius: 50px;
       cursor: pointer;
-      box-shadow: 0 10px 20px rgba(200, 60, 100, 0.3), 0 5px 10px rgba(255, 255, 255, 0.5) inset;
-      transition: box-shadow 0.2s, transform 0.1s;
+      box-shadow: 0 10px 20px rgba(200, 60, 100, 0.3);
       border: 2px solid white;
       color: #b3405a;
-      letter-spacing: 1px;
       min-width: 150px;
-      position: relative;
-      z-index: 25;
+      transition: transform 0.2s;
     }
 
     .btn-yes {
       background: #ffb3c6;
       color: #a12244;
-      box-shadow: 0 0 15px #ff99aa;
+    }
+
+    .btn-yes:hover {
+      transform: scale(1.1);
+      background: #ffa5bb;
     }
 
     .btn-no {
       background: #f8d7da;
       color: #9b2c3d;
-      transition: none; /* no transition to make movement abrupt & playful */
-      cursor: default; /* will be changed via js */
-      position: relative;
-      z-index: 30;
-    }
-
-    .btn-yes:hover {
-      transform: scale(1.05);
-      background: #ffa5bb;
-      box-shadow: 0 0 25px #ffb6c1;
-    }
-
-    /* full screen after YES */
-    .full-screen-message {
       position: fixed;
-      top: 0; left: 0; width: 100%; height: 100%;
-      background: radial-gradient(circle at center, #ffb6c1, #ff4d6d);
+      cursor: pointer;
+      z-index: 100;
+    }
+
+    /* Full screen message */
+    .full-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
       z-index: 200;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-direction: column;
-      gap: 2rem;
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.6s ease, visibility 0s 0.6s;
-      pointer-events: none;
+      transition: all 0.6s;
     }
 
-    .full-screen-message.show {
+    .full-screen.show {
       opacity: 1;
       visibility: visible;
-      transition: opacity 0.6s ease, visibility 0s 0s;
-      pointer-events: all;
     }
 
     .big-love-text {
-      font-size: 4.5rem;
+      font-size: 4rem;
       color: white;
-      text-shadow: 0 0 25px #ffd9e6, 0 0 45px #ffb3c6, 0 0 80px #ffffff;
+      text-shadow: 0 0 30px #ffb6c1;
       font-weight: 900;
-      padding: 0 20px;
       text-align: center;
+      padding: 20px;
       transform: scale(0.5);
-      opacity: 0;
-      line-height: 1.3;
     }
 
-    /* sparkles & confetti canvas */
-    #confetti-canvas {
-      position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      pointer-events: none;
-      z-index: 300;
-    }
-
-    /* cursor heart effect */
+    /* Cursor heart effect */
     .cursor-heart {
       position: fixed;
-      top: 0; left: 0;
       color: #ff3366;
       font-size: 1.8rem;
-      filter: drop-shadow(0 0 8px hotpink);
       pointer-events: none;
       z-index: 9999;
-      opacity: 0.8;
-      transform: translate(-50%, -50%);
       animation: heartFade 1s ease-out forwards;
     }
 
     @keyframes heartFade {
-      0% { opacity: 0.9; transform: translate(-50%, -50%) scale(0.5); }
-      70% { opacity: 0.6; transform: translate(-50%, -50%) scale(1.5); }
-      100% { opacity: 0; transform: translate(-50%, -50%) scale(2); }
+      0% { opacity: 1; transform: scale(0.5); }
+      100% { opacity: 0; transform: scale(2); }
     }
 
-    /* no button wonky positioning container */
-    #no-button-warp {
-      display: inline-block;
-      position: relative;
-    }
-
-    /* mobile fine-tune */
     @media (max-width: 500px) {
-      .glass-card { padding: 2rem 1rem; }
       .greeting { font-size: 2rem; }
       .special-text { font-size: 1.4rem; }
       .question-line { font-size: 2rem; }
-      .btn { font-size: 1.5rem; padding: 0.8rem 1.8rem; min-width: 120px; }
-      .big-love-text { font-size: 3rem; }
+      .btn { font-size: 1.5rem; padding: 0.8rem 1.8rem; }
+      .big-love-text { font-size: 2.5rem; }
     }
-
-    /* hide stuff */
-    .hidden { display: none; }
   </style>
 </head>
 <body>
-  <!-- floating hearts background (static but animated with css) -->
+  <!-- Floating hearts -->
   <div id="hearts-container"></div>
 
-  <!-- main glass card -->
-  <div class="glass-card" id="mainCard">
-    <div class="content">
-      <h1 class="greeting" id="greeting"></h1>
-      <p class="special-text" id="specialIntro"></p>
-      
-      <div class="big-question" id="questionBlock" style="opacity:0; display:none;">
-        <div class="question-line glow-text">I love you ❤️</div>
-        <div class="question-line" style="font-size:2.4rem; margin-top:0.3rem;">Will you accept me?</div>
-      </div>
+  <!-- Main card -->
+  <div class="glass-card">
+    <h1 class="greeting" id="greeting">Hi Sandhiya 💕</h1>
+    <p class="special-text" id="intro">I have something special to ask you...</p>
+    
+    <div class="question-block" id="questionBlock">
+      <div class="question-line">I love you ❤️</div>
+      <div class="question-line" style="font-size:2.4rem;">Will you accept me?</div>
+    </div>
 
-      <div class="button-group" id="buttonGroup" style="opacity:0; display:none;">
-        <button class="btn btn-yes" id="yesBtn">YES 💖</button>
-        <button class="btn btn-no" id="noBtn">NO 😢</button>
-      </div>
+    <div class="button-group" id="buttonGroup">
+      <button class="btn btn-yes" id="yesBtn">YES 💖</button>
+      <button class="btn btn-no" id="noBtn">NO 😢</button>
     </div>
   </div>
 
-  <!-- full screen YES message -->
-  <div class="full-screen-message" id="fullScreenYes">
-    <div class="big-love-text" id="bigLoveText">I Love You Too Sandhiyaaa 💖🌸</div>
+  <!-- Full screen yes message -->
+  <div class="full-screen" id="fullScreen">
+    <div class="big-love-text" id="loveText">I Love You Too Sandhiyaaa 💖🌸</div>
   </div>
 
-  <!-- canvas for confetti / sparkles -->
-  <canvas id="confetti-canvas"></canvas>
-
   <script>
-    (function(){
-      // ---- initial gsap timeline ----
-      const greetingEl = document.getElementById('greeting');
-      const introEl = document.getElementById('specialIntro');
-      const questionBlock = document.getElementById('questionBlock');
-      const buttonGroup = document.getElementById('buttonGroup');
-      const noBtn = document.getElementById('noBtn');
-      const yesBtn = document.getElementById('yesBtn');
-      const fullScreen = document.getElementById('fullScreenYes');
-      const bigText = document.getElementById('bigLoveText');
-      const heartsContainer = document.getElementById('hearts-container');
+    // Create floating hearts
+    for (let i = 0; i < 25; i++) {
+      const heart = document.createElement('div');
+      heart.classList.add('heart-float');
+      heart.innerHTML = '❤️';
+      heart.style.left = Math.random() * 100 + '%';
+      heart.style.animationDelay = Math.random() * 15 + 's';
+      heart.style.fontSize = (1 + Math.random() * 2) + 'rem';
+      document.getElementById('hearts-container').appendChild(heart);
+    }
+
+    // Elements
+    const greeting = document.getElementById('greeting');
+    const intro = document.getElementById('intro');
+    const questionBlock = document.getElementById('questionBlock');
+    const buttonGroup = document.getElementById('buttonGroup');
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const fullScreen = document.getElementById('fullScreen');
+    const loveText = document.getElementById('loveText');
+
+    // Initial animation timeline
+    const tl = gsap.timeline();
+
+    tl.to(greeting, { opacity: 1, y: 0, duration: 1.2 })
+      .to(intro, { opacity: 1, y: 0, duration: 1.2 }, '-=0.8')
+      .call(() => {
+        questionBlock.style.display = 'block';
+        buttonGroup.style.display = 'flex';
+      })
+      .to(questionBlock.children, { opacity: 1, scale: 1, duration: 1, stagger: 0.3, ease: 'backOut' })
+      .to(buttonGroup, { opacity: 1, duration: 0.5 }, '-=0.5');
+
+    // Move NO button on hover/click
+    function moveNoButton() {
+      const x = Math.random() * (window.innerWidth - 150);
+      const y = Math.random() * (window.innerHeight - 80);
       
-      // generate floating hearts background (css animated)
-      function generateFloatingHearts(count = 22) {
-        for (let i = 0; i < count; i++) {
-          const heart = document.createElement('div');
-          heart.classList.add('heart-float');
-          heart.innerHTML = '❤️';
-          heart.style.left = Math.random() * 100 + '%';
-          heart.style.animationDelay = Math.random() * 18 + 's';
-          heart.style.fontSize = (1 + Math.random() * 3) + 'rem';
-          heart.style.opacity = 0.2 + Math.random() * 0.3;
-          heartsContainer.appendChild(heart);
-        }
-      }
-      generateFloatingHearts(30);
-
-      // set initial texts
-      greetingEl.textContent = 'Hi Sandhiya 💕';
-      introEl.textContent = 'I have something special to ask you...';
-
-      // timeline master
-      const tl = gsap.timeline({ defaults: { ease: 'power2.out' } });
-
-      tl.to(greetingEl, { opacity: 1, y: 0, duration: 1.2 })
-        .to(introEl, { opacity: 1, y: 0, duration: 1.2 }, '-=0.7')
-        .add(() => {
-          // show question and buttons
-          questionBlock.style.display = 'block';
-          buttonGroup.style.display = 'flex';
-        })
-        .to(questionBlock, { opacity: 1, scale: 1, duration: 1.2, ease: 'backOut(1.2)' })
-        .to(buttonGroup, { opacity: 1, duration: 1 }, '-=0.6');
-
-      // ----- NO button playful escape -----
-      let noMoveCount = 0;
-      function moveNoButton() {
-        // get viewport and button dimensions
-        const btn = noBtn;
-        const cardRect = document.querySelector('.glass-card').getBoundingClientRect();
-        const btnRect = btn.getBoundingClientRect();
-        
-        // random offset relative to card, but keep it inside viewport mostly
-        const maxX = window.innerWidth - btnRect.width - 20;
-        const maxY = window.innerHeight - btnRect.height - 20;
-        const minX = 10;
-        const minY = 10;
-
-        // calculate new position (absolute positioning will be used relative to body)
-        let newX = Math.random() * maxX;
-        let newY = Math.random() * maxY;
-
-        // but also keep it near card? no, make it truly random for fun
-        // but ensure it's visible
-        newX = Math.max(minX, Math.min(newX, maxX));
-        newY = Math.max(minY, Math.min(newY, maxY));
-
-        // GSAP elastic/bounce move
-        gsap.to(btn, {
-          x: newX - btnRect.left,
-          y: newY - btnRect.top,
-          duration: 0.4 + Math.random() * 0.3,
-          ease: "elastic.out(1, 0.4)",
-          overwrite: true
-        });
-      }
-
-      // detach noBtn from document flow to move absolute
-      noBtn.style.position = 'fixed';
-      noBtn.style.left = noBtn.offsetLeft + 'px';
-      noBtn.style.top = noBtn.offsetTop + 'px';
-      noBtn.style.transform = 'translate(0,0)'; // reset transform
-
-      // hover AND click on NO button: move away
-      noBtn.addEventListener('mouseenter', function(e) {
-        moveNoButton();
+      gsap.to(noBtn, {
+        x: x - noBtn.offsetLeft,
+        y: y - noBtn.offsetTop,
+        duration: 0.5,
+        ease: 'elastic.out(1, 0.4)'
       });
-      noBtn.addEventListener('click', function(e) {
-        e.preventDefault();
-        e.stopPropagation();
-        moveNoButton();
-        // also add a little shake on click
-        gsap.to(noBtn, { scale: 1.2, duration: 0.1, yoyo: true, repeat: 1 });
-      });
+    }
 
-      // YES button action
-      yesBtn.addEventListener('click', function() {
-        // activate full screen and confetti
-        fullScreen.classList.add('show');
+    noBtn.addEventListener('mouseenter', moveNoButton);
+    noBtn.addEventListener('click', moveNoButton);
 
-        // animate big text
-        gsap.fromTo(bigText, 
-          { scale: 0.4, opacity: 0 }, 
-          { scale: 1, opacity: 1, duration: 1.5, ease: 'elastic.out(1.2, 0.5)' }
-        );
+    // YES button click
+    yesBtn.addEventListener('click', () => {
+      // Show full screen message
+      fullScreen.classList.add('show');
+      
+      // Animate text
+      gsap.fromTo(loveText, 
+        { scale: 0.4, opacity: 0 }, 
+        { scale: 1, opacity: 1, duration: 1.5, ease: 'elastic.out(1, 0.5)' }
+      );
 
-        // change background gradient
-        document.body.classList.add('romantic-bg');
+      // Change background
+      document.body.style.background = 'linear-gradient(135deg, #ff9a9e, #fad0c4)';
 
-        // confetti / sparkles with canvas (simple but effective)
-        startConfetti();
-
-        // optional music (gentle)
-        playSoftMusic();
-
-        // Hide NO button antics (optional)
-        noBtn.style.pointerEvents = 'none';
-        yesBtn.style.pointerEvents = 'none';
-      });
-
-      // simple confetti using canvas
-      const canvas = document.getElementById('confetti-canvas');
-      const ctx = canvas.getContext('2d');
-      let width, height;
-      let particles = [];
-      let animationId = null;
-
-      function resizeCanvas() {
-        width = window.innerWidth;
-        height = window.innerHeight;
-        canvas.width = width;
-        canvas.height = height;
+      // Create confetti effect
+      for (let i = 0; i < 100; i++) {
+        setTimeout(() => {
+          const confetti = document.createElement('div');
+          confetti.innerHTML = ['❤️', '💖', '🌸', '✨'][Math.floor(Math.random() * 4)];
+          confetti.style.position = 'fixed';
+          confetti.style.left = Math.random() * 100 + '%';
+          confetti.style.top = '-10%';
+          confetti.style.fontSize = (1 + Math.random() * 2) + 'rem';
+          confetti.style.zIndex = '250';
+          confetti.style.animation = `floatHeart ${2 + Math.random() * 3}s linear forwards`;
+          document.body.appendChild(confetti);
+          
+          setTimeout(() => confetti.remove(), 5000);
+        }, i * 20);
       }
-      window.addEventListener('resize', resizeCanvas);
-      resizeCanvas();
+    });
 
-      function startConfetti() {
-        if (animationId) cancelAnimationFrame(animationId);
-        // create 120 particles
-        particles = [];
-        for (let i = 0; i < 120; i++) {
-          particles.push({
-            x: Math.random() * width,
-            y: Math.random() * height - height,
-            size: 6 + Math.random() * 10,
-            color: `hsl(${Math.random() * 20 + 340}, 90%, 70%)`, // pink/red hues
-            speedY: 2 + Math.random() * 5,
-            speedX: (Math.random() - 0.5) * 2,
-            spin: Math.random() * 0.1
-          });
-        }
-        
-        function draw() {
-          ctx.clearRect(0, 0, width, height);
-          ctx.shadowColor = 'rgba(255, 200, 220, 0.7)';
-          ctx.shadowBlur = 8;
-          for (let p of particles) {
-            ctx.beginPath();
-            if (Math.random() > 0.5) {
-              // heart shape occasionally
-              ctx.font = `${p.size}px Arial`;
-              ctx.fillStyle = p.color;
-              ctx.fillText('❤️', p.x, p.y);
-            } else {
-              // sparkle circle
-              ctx.arc(p.x, p.y, p.size * 0.4, 0, Math.PI * 2);
-              ctx.fillStyle = p.color;
-              ctx.fill();
-            }
-            // update
-            p.y += p.speedY;
-            p.x += p.speedX + Math.sin(Date.now() * 0.002 + p.spin) * 0.3;
-            if (p.y > height + 30) {
-              p.y = -30;
-              p.x = Math.random() * width;
-            }
-            if (p.x > width + 30) p.x = -30;
-            if (p.x < -30) p.x = width + 30;
-          }
-          animationId = requestAnimationFrame(draw);
-        }
-        draw();
-      }
+    // Cursor heart effect
+    document.addEventListener('mousemove', (e) => {
+      const heart = document.createElement('div');
+      heart.classList.add('cursor-heart');
+      heart.innerHTML = '❤️';
+      heart.style.left = e.clientX + 'px';
+      heart.style.top = e.clientY + 'px';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 1000);
+    });
 
-      // background music optional (using web audio api with short loop)
-      function playSoftMusic() {
-        try {
-          const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-          const gainNode = audioCtx.createGain();
-          gainNode.gain.value = 0.2; // quiet
-          gainNode.connect(audioCtx.destination);
-
-          // play a simple soft sine wave melody (romantic)
-          const now = audioCtx.currentTime;
-          const osc = audioCtx.createOscillator();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(523.25, now); // C
-          osc.frequency.setValueAtTime(659.25, now + 0.6); // E
-          osc.frequency.setValueAtTime(783.99, now + 1.2); // G
-          osc.frequency.setValueAtTime(1046.50, now + 1.8); // C
-          osc.connect(gainNode);
-          osc.start(now);
-          osc.stop(now + 3.5);
-          // repeat a little
-          setTimeout(() => {
-            if (fullScreen.classList.contains('show')) {
-              const osc2 = audioCtx.createOscillator();
-              osc2.type = 'sine';
-              osc2.frequency.setValueAtTime(659.25, now + 3.8);
-              osc2.frequency.setValueAtTime(783.99, now + 4.4);
-              osc2.connect(gainNode);
-              osc2.start(now + 3.8);
-              osc2.stop(now + 6);
-            }
-          }, 3500);
-          // resume if suspended
-          if (audioCtx.state === 'suspended') {
-            audioCtx.resume();
-          }
-        } catch (e) { /* silent fail if audio blocked */ }
-      }
-
-      // cursor heart effect
-      document.addEventListener('mousemove', function(e) {
-        const heart = document.createElement('div');
-        heart.classList.add('cursor-heart');
-        heart.innerHTML = '❤️';
-        heart.style.left = e.clientX + 'px';
-        heart.style.top = e.clientY + 'px';
-        document.body.appendChild(heart);
-        setTimeout(() => heart.remove(), 1000);
-      });
-
-      // ensure no button stays within view on resize, reset relative position? optional
-      window.addEventListener('resize', function() {
-        // reset no button to card vicinity to avoid it being lost outside
-        gsap.to(noBtn, { x: 0, y: 0, duration: 0.2 });
-        // reposition absolutely near card
-        const card = document.querySelector('.glass-card').getBoundingClientRect();
-        noBtn.style.left = (card.left + 250) + 'px';
-        noBtn.style.top = (card.top + 180) + 'px';
-      });
-
-      // set initial absolute position of NO button near card (approx)
-      setTimeout(() => {
-        const card = document.querySelector('.glass-card').getBoundingClientRect();
-        noBtn.style.left = (card.left + 200) + 'px';
-        noBtn.style.top = (card.top + 150) + 'px';
-      }, 100);
-
-    })();
+    // Set initial position for NO button
+    setTimeout(() => {
+      const rect = noBtn.getBoundingClientRect();
+      noBtn.style.left = rect.left + 'px';
+      noBtn.style.top = rect.top + 'px';
+    }, 500);
   </script>
 </body>
 </html>
